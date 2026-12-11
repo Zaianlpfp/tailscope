@@ -70,3 +70,43 @@ class CoinGeckoClient:
         return self._get("/simple/price", params={
             "ids": coin_id, "vs_currencies": "usd", "include_24hr_change": "true",
         })
+
+    def token_info_meta(self, address: str) -> dict:
+        """Security/metadata attributes: GT Score, holders, authorities.
+
+        GET /onchain/networks/{network}/tokens/{address}/info
+        Returns the `attributes` object (gt_score, holders.count,
+        holders.distribution_percentage.top_10, mint_authority,
+        freeze_authority, is_honeypot, developer_holding_percentage,
+        categories). Holder data is beta per CoinGecko docs.
+        """
+        return self._get(f"/onchain/networks/{NETWORK}/tokens/{address}/info")["data"]["attributes"]
+
+    def top_holders(self, address: str, holders: int = 10) -> list:
+        """Exact top holders (Analyst plan and above).
+
+        GET /onchain/networks/{network}/tokens/{address}/top_holders
+        Shape is parsed defensively by the caller.
+        """
+        data = self._get(
+            f"/onchain/networks/{NETWORK}/tokens/{address}/top_holders",
+            params={"holders": holders},
+        )
+        return data.get("data", [])
+
+    def peer_pools(self, fdv_usd: float, page: int = 1) -> list[dict]:
+        """Solana pools in a similar FDV band, for comparables (Analyst+).
+
+        GET /onchain/pools/megafilter?networks=solana&fdv_usd_min&fdv_usd_max
+        Band is 0.3x-3x the token's FDV. Returns pool attribute dicts.
+        """
+        if fdv_usd <= 0:
+            return []
+        data = self._get("/onchain/pools/megafilter", params={
+            "networks": NETWORK,
+            "fdv_usd_min": fdv_usd * 0.3,
+            "fdv_usd_max": fdv_usd * 3,
+            "sort": "h24_volume_usd_desc",
+            "page": page,
+        })
+        return [p.get("attributes", {}) for p in data.get("data", [])]

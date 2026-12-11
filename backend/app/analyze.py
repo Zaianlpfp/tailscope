@@ -61,8 +61,20 @@ def score_holders(facts: dict) -> dict:
         pts, note = 8, f"Top 10 holders own {top10:.1f}% — a few wallets can dump on you."
     else:
         pts, note = 0, f"Top 10 holders own {top10:.1f}% — extreme concentration."
+    dev = facts.get("dev_holding_pct")
+    if dev is not None:
+        note += f" Developer wallet holds {dev:.1f}%."
+        if dev > 20:
+            pts = max(0, pts - 8)
+            note += " That is a large insider position."
+        elif dev > 5:
+            pts = max(0, pts - 3)
+    count = facts.get("holder_count")
+    if count:
+        note += f" {count:,} holders in total."
     return {"id": "holders", "name": "Holder concentration", "score": pts, "max": 25,
-            "detail": note, "source": "Solana RPC getTokenLargestAccounts"}
+            "detail": note,
+            "source": "Solana RPC getTokenLargestAccounts + CoinGecko token/info holders"}
 
 
 def score_history(facts: dict) -> dict:
@@ -83,6 +95,14 @@ def score_history(facts: dict) -> dict:
     if chg is not None and abs(chg) > 200:
         pts = max(0, pts - 5)
         note += f" 24h move {chg:+.0f}% is extreme."
+    dd = facts.get("drawdown_30d_pct")
+    if dd is not None:
+        note += f" Worst 30d peak-to-trough drawdown {dd:.0f}%."
+        if dd > 90:
+            pts = max(0, pts - 5)
+            note += " It has already collapsed once."
+        elif dd > 75:
+            pts = max(0, pts - 2)
     return {"id": "history", "name": "Pool age & price history", "score": pts, "max": 20,
             "detail": note, "source": "GET /onchain/networks/solana/pools/{pool}/ohlcv/day"}
 
@@ -110,6 +130,10 @@ def score_authorities(facts: dict) -> dict:
     # True = authority still live, False = renounced, None = unknown.
     mint = facts.get("mint_authority")
     freeze = facts.get("freeze_authority")
+    if facts.get("is_honeypot") is True:
+        return {"id": "authorities", "name": "Mint & freeze authority", "score": 0, "max": 15,
+                "detail": "Flagged as a honeypot — buyers may not be able to sell.",
+                "source": "CoinGecko token/info is_honeypot"}
     if mint is False and freeze is False:
         pts, note = 15, "Mint and freeze authority both renounced — supply can't be inflated or frozen."
     elif mint is True or freeze is True:

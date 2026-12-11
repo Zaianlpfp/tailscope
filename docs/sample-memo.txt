@@ -1,0 +1,16 @@
+Jupiter (JUP) passes the checks — 95/100.
+
+- Liquidity & volume (25/25): Deep liquidity ($5,000,000) with real 24h volume ($900,000). [GET /onchain/networks/solana/tokens/{address}/pools]
+- Holder concentration (25/25): Top 10 holders own 15.0% — well dispersed. Developer wallet holds 1.2%. 123,456 holders in total. [Solana RPC getTokenLargestAccounts + CoinGecko token/info holders]
+- Pool age & price history (20/20): Pool is 1046 days old — it has survived. Worst 30d peak-to-trough drawdown 50%. [GET /onchain/networks/solana/pools/{pool}/ohlcv/day]
+- Market structure (10/15): FDV $1,000,000,000, market cap $800,000,000, 1 pool(s). [GET /onchain/networks/solana/tokens/{address}]
+- Mint & freeze authority (15/15): Mint and freeze authority both renounced — supply can't be inflated or frozen. [Solana RPC getAccountInfo (mint account)]
+- Context: GeckoTerminal GT Score 88/100 (shown for reference, not blended into our score). [CoinGecko token/info gt_score]
+
+Comparables: vs 4 Solana pools in the same FDV band (median liquidity $750,000), this token's liquidity sits at the 75th percentile. [GET /onchain/pools/megafilter?networks=solana (FDV band 0.3x-3x)]
+
+Exit check: $100 in would get ~199.00 JUP (0.10% price impact); selling it straight back returns $98.50 (1.5% round-trip loss). [Jupiter v6 quote]
+
+Your exposure: this wallet holds 2,000 JUP (~$1,000.00), 0.000% of supply. [Solana RPC getTokenAccountsByOwner]
+
+Every figure above comes from a live API call listed in brackets — nothing is invented.

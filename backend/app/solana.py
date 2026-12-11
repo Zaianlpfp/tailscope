@@ -86,3 +86,23 @@ def mint_authorities(mint: str, rpc: _Rpc | None = None) -> dict:
         "mint_authority": _coption_present(data, 0),
         "freeze_authority": _coption_present(data, 46),
     }
+
+
+def wallet_balance(wallet: str, mint: str, rpc: _Rpc | None = None) -> dict | None:
+    """Read-only exposure: how much of `mint` a wallet holds.
+
+    Uses getTokenAccountsByOwner filtered by mint. Returns
+    {'amount': float, 'accounts': int} or None if unreadable.
+    """
+    rpc = rpc or _Rpc()
+    result = rpc.call("getTokenAccountsByOwner", [
+        wallet, {"mint": mint}, {"encoding": "jsonParsed"},
+    ])
+    total = 0.0
+    accounts = result.get("value", [])
+    for acc in accounts:
+        info = acc.get("account", {}).get("data", {}).get("parsed", {}).get("info", {})
+        ui = info.get("tokenAmount", {}).get("uiAmount")
+        if ui is not None:
+            total += float(ui)
+    return {"amount": total, "accounts": len(accounts)}

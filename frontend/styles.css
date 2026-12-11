@@ -15,3 +15,19 @@ table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
 td { border-top: 1px solid #30363d; padding: 0.5rem; vertical-align: top; }
 small { color: #8b949e; }
 .fine { color: #8b949e; font-size: 0.85rem; }
+.row { display: flex; gap: 0.5rem; }
+.row input { flex: 1; }
+button.ghost { background: #21262d; color: #e6edf3; border: 1px solid #30363d; }
+button:disabled { opacity: 0.5; cursor: wait; }
+.examples { color: #8b949e; font-size: 0.9rem; }
+.chip { background: #161b22; color: #58a6ff; border: 1px solid #30363d; padding: 0.2rem 0.6rem; font-size: 0.85rem; }
+.badge { padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 1rem; vertical-align: middle; }
+.badge.pass { background: #12351c; color: #3fb950; }
+.badge.caution { background: #3a2d10; color: #d29922; }
+.badge.avoid { background: #3d1518; color: #f85149; }
+.bar-row { display: grid; grid-template-columns: 190px 1fr 52px; gap: 0.6rem; align-items: center; margin: 0.35rem 0; font-size: 0.9rem; }
+.bar { background: #21262d; border-radius: 4px; height: 10px; overflow: hidden; }
+.fill { height: 100%; }
+.fill.good { background: #3fb950; } .fill.mid { background: #d29922; } .fill.bad { background: #f85149; }
+th { text-align: left; padding: 0.5rem; color: #8b949e; font-size: 0.85rem; }
+a { color: #58a6ff; }
