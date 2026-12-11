@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailScope — due diligence for Solana tokens</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>TailScope</h1>
+  <p class="tag">Paste any Solana mint. Get a sourced verdict in 30 seconds.</p>
+  <form id="form">
+    <input id="mint" type="text" placeholder="Solana token mint address" required minlength="32">
+    <input id="wallet" type="text" placeholder="Your wallet address (optional — shows your exposure)">
+    <button type="submit">Run due diligence</button>
+  </form>
+  <p id="status"></p>
+  <section id="result" hidden>
+    <h2><span id="verdict"></span> <span id="score"></span></h2>
+    <pre id="memo"></pre>
+    <table id="checks"></table>
+    <p class="fine">Data: CoinGecko API. Holders &amp; authorities: Solana RPC. Swap quote: Jupiter.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
