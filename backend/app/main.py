@@ -226,6 +226,10 @@ def blink_meta(mint: str, request: Request) -> dict:
     }
 
 
-_FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
+_FRONTEND = next(
+    (c for c in (Path(__file__).resolve().parents[2] / "frontend",
+                 Path(__file__).resolve().parents[1] / "frontend") if c.is_dir()),
+    Path(__file__).resolve().parents[2] / "frontend",
+)
 if _FRONTEND.is_dir():
     app.mount("/", StaticFiles(directory=str(_FRONTEND), html=True), name="frontend")

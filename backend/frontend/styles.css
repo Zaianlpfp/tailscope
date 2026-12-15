@@ -1,0 +1,33 @@
+body { background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; margin: 0; }
+main { max-width: 720px; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin-bottom: 0; }
+.tag { color: #8b949e; margin-top: 0.25rem; }
+form { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.5rem 0; }
+input, button { font-size: 1rem; padding: 0.6rem 0.8rem; border-radius: 6px; border: 1px solid #30363d; }
+input { background: #161b22; color: #e6edf3; }
+button { background: #238636; color: #fff; border: none; cursor: pointer; }
+button:hover { background: #2ea043; }
+#verdict.pass { color: #3fb950; }
+#verdict.caution { color: #d29922; }
+#verdict.avoid { color: #f85149; }
+pre { background: #161b22; padding: 1rem; border-radius: 6px; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+td { border-top: 1px solid #30363d; padding: 0.5rem; vertical-align: top; }
+small { color: #8b949e; }
+.fine { color: #8b949e; font-size: 0.85rem; }
+.row { display: flex; gap: 0.5rem; }
+.row input { flex: 1; }
+button.ghost { background: #21262d; color: #e6edf3; border: 1px solid #30363d; }
+button:disabled { opacity: 0.5; cursor: wait; }
+.examples { color: #8b949e; font-size: 0.9rem; }
+.chip { background: #161b22; color: #58a6ff; border: 1px solid #30363d; padding: 0.2rem 0.6rem; font-size: 0.85rem; }
+.badge { padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 1rem; vertical-align: middle; }
+.badge.pass { background: #12351c; color: #3fb950; }
+.badge.caution { background: #3a2d10; color: #d29922; }
+.badge.avoid { background: #3d1518; color: #f85149; }
+.bar-row { display: grid; grid-template-columns: 190px 1fr 52px; gap: 0.6rem; align-items: center; margin: 0.35rem 0; font-size: 0.9rem; }
+.bar { background: #21262d; border-radius: 4px; height: 10px; overflow: hidden; }
+.fill { height: 100%; }
+.fill.good { background: #3fb950; } .fill.mid { background: #d29922; } .fill.bad { background: #f85149; }
+th { text-align: left; padding: 0.5rem; color: #8b949e; font-size: 0.85rem; }
+a { color: #58a6ff; }

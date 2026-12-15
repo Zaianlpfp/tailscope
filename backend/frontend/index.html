@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailScope — due diligence for Solana tokens</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>🔭 TailScope</h1>
+  <p class="tag">Paste any Solana mint. Get a sourced PASS / CAUTION / AVOID memo in ~30 seconds — every figure cites its endpoint.</p>
+  <form id="form">
+    <input id="mint" type="text" placeholder="Solana token mint address" required minlength="32" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <input id="wallet" type="text" placeholder="Your wallet (optional — shows your exposure)" autocomplete="off" spellcheck="false">
+      <button type="button" id="connect" class="ghost">Connect Phantom</button>
+    </div>
+    <button type="submit" id="run">Run due diligence</button>
+  </form>
+  <p class="examples">Try:
+    <button type="button" class="chip" data-mint="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+    <button type="button" class="chip" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">Jupiter</button>
+    <button type="button" class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+  </p>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <h2><span id="verdict" class="badge"></span> <span id="score"></span> <span id="tokenname"></span></h2>
+    <div id="bars"></div>
+    <pre id="memo"></pre>
+    <button type="button" id="copy" class="ghost">Copy memo</button>
+    <table id="checks"></table>
+    <p class="fine">Market &amp; security data: <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> (onchain). Holders &amp; authorities cross-checked via Solana RPC. Exit quote: Jupiter. Unknowns are labelled unknown — never treated as a pass. Not financial advice.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
